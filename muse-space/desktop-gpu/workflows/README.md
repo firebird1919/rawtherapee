@@ -46,15 +46,18 @@ Unknown {{TOKENS}} are left as-is and will fail loudly in ComfyUI.
 
 Downloads for the `claude_*` files: see "Proposed models" in the main README.
 
-### No more -ui.json
-These six files are plain API-format JSON with literal values: drag one onto the
-ComfyUI canvas (or Workflow > Open) and it loads with default prompts and the
-crop-mode graph; pick an input image and queue. Nodes arrive without a tidy
-layout, titles describe each step. The watcher patches them by node id per job
-(prompt, seed, sizes, switches), so a template never has to be edited for a run.
-To see exactly what a job ran, drag its output PNG onto the canvas (the executed
-graph is embedded). The remaining `-ui.json` files belong to the legacy
-scenarios only.
+### Single-file workflows (no -ui.json pairs)
+Every workflow .json is a normal ComfyUI canvas (UI) workflow: drag it onto
+the canvas or Workflow > Open and it loads with default prompts; pick an
+input image and queue. The exact API template the watcher submits is embedded
+in the same file at `extra.muse_api` (source of truth, exact node ids);
+`bridge/workflow_format.py` regenerates the canvas view from it:
+
+    py bridge\workflow_format.py --comfy http://127.0.0.1:8188 workflows\*.json
+
+The watcher loads the embedded API and patches it per job. A file saved from
+the canvas without the embedded section is converted UI->API via the running
+ComfyUI /object_info. No separate `-ui.json` files are kept.
 
 ### GPU switch
 `make-job.py --gpu 5060|5080` per job, or `watcher.py --gpu ...` / `MUSE_GPU`

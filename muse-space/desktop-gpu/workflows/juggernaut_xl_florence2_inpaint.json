@@ -1,460 +1,2082 @@
 {
-  "1": {
-    "class_type": "CheckpointLoaderSimple",
-    "inputs": {
-      "ckpt_name": "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors"
-    },
-    "_meta": {
+  "last_node_id": 21,
+  "last_link_id": 44,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            11,
+            22,
+            31,
+            38
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            1,
+            2,
+            32,
+            39
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            8,
+            16,
+            19,
+            27,
+            33,
+            40
+          ],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CheckpointLoaderSimple",
+        "muse_api_id": "1"
+      },
+      "widgets_values": [
+        "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors"
+      ],
       "title": "Juggernaut XL v9"
-    }
-  },
-  "2": {
-    "class_type": "CLIPTextEncode",
-    "inputs": {
-      "text": "a woman in a red summer dress, natural light, realistic photo",
-      "clip": [
-        "1",
-        1
-      ]
     },
-    "_meta": {
+    {
+      "id": 2,
+      "type": "CLIPTextEncode",
+      "pos": [
+        400,
+        40
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            12,
+            23,
+            34,
+            41
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode",
+        "muse_api_id": "2"
+      },
+      "widgets_values": [
+        "a woman in a red summer dress, natural light, realistic photo"
+      ],
       "title": "Positive prompt (describe ONLY the masked area)"
-    }
-  },
-  "3": {
-    "class_type": "CLIPTextEncode",
-    "inputs": {
-      "text": "deformed, bad anatomy, bad proportions, extra limbs, extra people, duplicate, blurry, watermark, text, cartoon, illustration, cgi",
-      "clip": [
-        "1",
-        1
-      ]
     },
-    "_meta": {
+    {
+      "id": 3,
+      "type": "CLIPTextEncode",
+      "pos": [
+        400,
+        280
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            13,
+            24,
+            35,
+            42
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode",
+        "muse_api_id": "3"
+      },
+      "widgets_values": [
+        "deformed, bad anatomy, bad proportions, extra limbs, extra people, duplicate, blurry, watermark, text, cartoon, illustration, cgi"
+      ],
       "title": "Negative prompt"
-    }
-  },
-  "10": {
-    "class_type": "LoadImage",
-    "inputs": {
-      "image": "input.png"
     },
-    "_meta": {
+    {
+      "id": 4,
+      "type": "LoadImage",
+      "pos": [
+        40,
+        280
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3,
+            5
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage",
+        "muse_api_id": "10"
+      },
+      "widgets_values": [
+        "input.png",
+        "image"
+      ],
       "title": "Input image"
-    }
-  },
-  "12": {
-    "class_type": "DownloadAndLoadFlorence2Model",
-    "inputs": {
-      "model": "microsoft/Florence-2-large",
-      "precision": "fp16",
-      "attention": "sdpa"
     },
-    "_meta": {
+    {
+      "id": 5,
+      "type": "DownloadAndLoadFlorence2Model",
+      "pos": [
+        40,
+        520
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "lora",
+          "type": "PEFTLORA",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "florence2_model",
+          "type": "FL2MODEL",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DownloadAndLoadFlorence2Model",
+        "muse_api_id": "12"
+      },
+      "widgets_values": [
+        "microsoft/Florence-2-large",
+        "fp16",
+        false
+      ],
       "title": "Florence-2 (mask model)"
-    }
-  },
-  "13": {
-    "class_type": "Florence2Run",
-    "inputs": {
-      "image": [
-        "10",
-        0
-      ],
-      "florence2_model": [
-        "12",
-        0
-      ],
-      "text_input": "the person",
-      "task": "referring_expression_segmentation",
-      "fill_mask": true
     },
-    "_meta": {
+    {
+      "id": 6,
+      "type": "Florence2Run",
+      "pos": [
+        400,
+        520
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 3
+        },
+        {
+          "name": "florence2_model",
+          "type": "FL2MODEL",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": null,
+          "slot_index": 0
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": [
+            6
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "caption",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 2
+        },
+        {
+          "name": "data",
+          "type": "JSON",
+          "links": null,
+          "slot_index": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Florence2Run",
+        "muse_api_id": "13"
+      },
+      "widgets_values": [
+        "the person",
+        "referring_expression_segmentation",
+        true,
+        false,
+        1024,
+        3,
+        true,
+        "",
+        1
+      ],
       "title": "Florence-2 mask from MASK_PROMPT"
-    }
-  },
-  "20": {
-    "class_type": "InpaintCropImproved",
-    "inputs": {
-      "image": [
-        "10",
-        0
-      ],
-      "mask": [
-        "13",
-        1
-      ],
-      "output_target_width": 1024,
-      "output_target_height": 1024,
-      "context_from_mask_extend_factor": 2.2,
-      "mask_expand_pixels": 24,
-      "mask_blend_pixels": 32,
-      "device_mode": "cpu (compatible)",
-      "downscale_algorithm": "bilinear",
-      "upscale_algorithm": "bicubic",
-      "preresize": false,
-      "preresize_mode": "ensure minimum resolution",
-      "preresize_min_width": 1024,
-      "preresize_min_height": 1024,
-      "preresize_max_width": 16384,
-      "preresize_max_height": 16384,
-      "extend_for_outpainting": false,
-      "extend_left_factor": 1.0,
-      "extend_right_factor": 1.0,
-      "extend_up_factor": 1.0,
-      "extend_down_factor": 1.0,
-      "mask_fill_holes": true,
-      "mask_hipass_filter": 0.1,
-      "output_resize_to_target_size": true,
-      "output_padding": "32",
-      "mask_invert": false
     },
-    "_meta": {
+    {
+      "id": 7,
+      "type": "InpaintCropImproved",
+      "pos": [
+        760,
+        40
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 5
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 6
+        },
+        {
+          "name": "optional_context_mask",
+          "type": "MASK",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stitcher",
+          "type": "STITCHER",
+          "links": [
+            28
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "cropped_image",
+          "type": "IMAGE",
+          "links": [
+            7
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "cropped_mask",
+          "type": "MASK",
+          "links": [
+            10,
+            21
+          ],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "InpaintCropImproved",
+        "muse_api_id": "20"
+      },
+      "widgets_values": [
+        "bilinear",
+        "bicubic",
+        false,
+        "ensure minimum resolution",
+        1024,
+        1024,
+        16384,
+        16384,
+        true,
+        24,
+        false,
+        32,
+        0.1,
+        false,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        2.2,
+        true,
+        1024,
+        1024,
+        "32",
+        "cpu (compatible)"
+      ],
       "title": "Crop mask region (crop mode)"
-    }
-  },
-  "11": {
-    "class_type": "VAEEncodeTiled",
-    "inputs": {
-      "pixels": [
-        "20",
-        1
-      ],
-      "vae": [
-        "1",
-        2
-      ],
-      "tile_size": 1024,
-      "overlap": 64,
-      "temporal_size": 64,
-      "temporal_overlap": 8
     },
-    "_meta": {
+    {
+      "id": 8,
+      "type": "VAEEncodeTiled",
+      "pos": [
+        1120,
+        40
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 7
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            9
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEEncodeTiled",
+        "muse_api_id": "11"
+      },
+      "widgets_values": [
+        1024,
+        64,
+        64,
+        8
+      ],
       "title": "Encode crop"
-    }
-  },
-  "22": {
-    "class_type": "SetLatentNoiseMask",
-    "inputs": {
-      "samples": [
-        "11",
-        0
-      ],
-      "mask": [
-        "20",
-        2
-      ]
     },
-    "_meta": {
+    {
+      "id": 9,
+      "type": "SetLatentNoiseMask",
+      "pos": [
+        1480,
+        40
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 9
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            14
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SetLatentNoiseMask",
+        "muse_api_id": "22"
+      },
+      "widgets_values": [],
       "title": "Noise mask (pass 1)"
-    }
-  },
-  "5": {
-    "class_type": "KSampler",
-    "inputs": {
-      "model": [
-        "1",
-        0
-      ],
-      "positive": [
-        "2",
-        0
-      ],
-      "negative": [
-        "3",
-        0
-      ],
-      "latent_image": [
-        "22",
-        0
-      ],
-      "seed": 42,
-      "steps": 32,
-      "cfg": 4.5,
-      "sampler_name": "dpmpp_2m_sde",
-      "scheduler": "karras",
-      "denoise": 0.65
     },
-    "_meta": {
+    {
+      "id": 10,
+      "type": "KSampler",
+      "pos": [
+        1840,
+        40
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 11
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 12
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 13
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            15
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler",
+        "muse_api_id": "5"
+      },
+      "widgets_values": [
+        42,
+        "fixed",
+        32,
+        4.5,
+        "dpmpp_2m_sde",
+        "karras",
+        0.65
+      ],
       "title": "Pass 1 sampler (~1 MP)"
-    }
-  },
-  "6": {
-    "class_type": "VAEDecodeTiled",
-    "inputs": {
-      "samples": [
-        "5",
-        0
-      ],
-      "vae": [
-        "1",
-        2
-      ],
-      "tile_size": 1024,
-      "overlap": 64,
-      "temporal_size": 64,
-      "temporal_overlap": 8
     },
-    "_meta": {
+    {
+      "id": 11,
+      "type": "VAEDecodeTiled",
+      "pos": [
+        2200,
+        40
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 15
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            17
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecodeTiled",
+        "muse_api_id": "6"
+      },
+      "widgets_values": [
+        1024,
+        64,
+        64,
+        8
+      ],
       "title": "Decode pass 1"
-    }
-  },
-  "50": {
-    "class_type": "ImageScaleBy",
-    "inputs": {
-      "image": [
-        "6",
-        0
-      ],
-      "upscale_method": "lanczos",
-      "scale_by": 1.5
     },
-    "_meta": {
+    {
+      "id": 12,
+      "type": "ImageScaleBy",
+      "pos": [
+        2560,
+        40
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            18
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageScaleBy",
+        "muse_api_id": "50"
+      },
+      "widgets_values": [
+        "lanczos",
+        1.5
+      ],
       "title": "Hires: upscale by hires factor"
-    }
-  },
-  "51": {
-    "class_type": "VAEEncodeTiled",
-    "inputs": {
-      "pixels": [
-        "50",
-        0
-      ],
-      "vae": [
-        "1",
-        2
-      ],
-      "tile_size": 1024,
-      "overlap": 64,
-      "temporal_size": 64,
-      "temporal_overlap": 8
     },
-    "_meta": {
+    {
+      "id": 13,
+      "type": "VAEEncodeTiled",
+      "pos": [
+        2920,
+        40
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 18
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            20
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEEncodeTiled",
+        "muse_api_id": "51"
+      },
+      "widgets_values": [
+        1024,
+        64,
+        64,
+        8
+      ],
       "title": "Encode hires"
-    }
-  },
-  "55": {
-    "class_type": "SetLatentNoiseMask",
-    "inputs": {
-      "samples": [
-        "51",
-        0
-      ],
-      "mask": [
-        "20",
-        2
-      ]
     },
-    "_meta": {
+    {
+      "id": 14,
+      "type": "SetLatentNoiseMask",
+      "pos": [
+        3280,
+        40
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 20
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            25
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SetLatentNoiseMask",
+        "muse_api_id": "55"
+      },
+      "widgets_values": [],
       "title": "Noise mask (hires)"
-    }
-  },
-  "52": {
-    "class_type": "KSampler",
-    "inputs": {
-      "model": [
-        "1",
-        0
-      ],
-      "positive": [
-        "2",
-        0
-      ],
-      "negative": [
-        "3",
-        0
-      ],
-      "latent_image": [
-        "55",
-        0
-      ],
-      "seed": 42,
-      "steps": 15,
-      "cfg": 4.5,
-      "sampler_name": "dpmpp_2m",
-      "scheduler": "karras",
-      "denoise": 0.35
     },
-    "_meta": {
+    {
+      "id": 15,
+      "type": "KSampler",
+      "pos": [
+        3640,
+        40
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 22
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 23
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 24
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 25
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            26
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler",
+        "muse_api_id": "52"
+      },
+      "widgets_values": [
+        42,
+        "fixed",
+        15,
+        4.5,
+        "dpmpp_2m",
+        "karras",
+        0.35
+      ],
       "title": "Hires refine sampler (low denoise)"
-    }
-  },
-  "53": {
-    "class_type": "VAEDecodeTiled",
-    "inputs": {
-      "samples": [
-        "52",
-        0
-      ],
-      "vae": [
-        "1",
-        2
-      ],
-      "tile_size": 1024,
-      "overlap": 64,
-      "temporal_size": 64,
-      "temporal_overlap": 8
     },
-    "_meta": {
+    {
+      "id": 16,
+      "type": "VAEDecodeTiled",
+      "pos": [
+        4000,
+        40
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 26
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 27
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            29
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecodeTiled",
+        "muse_api_id": "53"
+      },
+      "widgets_values": [
+        1024,
+        64,
+        64,
+        8
+      ],
       "title": "Decode hires"
-    }
-  },
-  "21": {
-    "class_type": "InpaintStitchImproved",
-    "inputs": {
-      "stitcher": [
-        "20",
-        0
-      ],
-      "inpainted_image": [
-        "53",
-        0
-      ]
     },
-    "_meta": {
+    {
+      "id": 17,
+      "type": "InpaintStitchImproved",
+      "pos": [
+        4360,
+        40
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "stitcher",
+          "type": "STITCHER",
+          "link": 28
+        },
+        {
+          "name": "inpainted_image",
+          "type": "IMAGE",
+          "link": 29
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            30
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "InpaintStitchImproved",
+        "muse_api_id": "21"
+      },
+      "widgets_values": [],
       "title": "Stitch back into full frame"
-    }
-  },
-  "7": {
-    "class_type": "UltralyticsDetectorProvider",
-    "inputs": {
-      "model_name": "bbox/face_yolov8m.pt"
     },
-    "_meta": {
+    {
+      "id": 18,
+      "type": "UltralyticsDetectorProvider",
+      "pos": [
+        40,
+        760
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BBOX_DETECTOR",
+          "type": "BBOX_DETECTOR",
+          "links": [
+            36,
+            43
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "SEGM_DETECTOR",
+          "type": "SEGM_DETECTOR",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UltralyticsDetectorProvider",
+        "muse_api_id": "7"
+      },
+      "widgets_values": [
+        "bbox/face_yolov8m.pt"
+      ],
       "title": "Face detector"
-    }
-  },
-  "30": {
-    "class_type": "FaceDetailer",
-    "inputs": {
-      "image": [
-        "21",
-        0
-      ],
-      "model": [
-        "1",
-        0
-      ],
-      "clip": [
-        "1",
-        1
-      ],
-      "vae": [
-        "1",
-        2
-      ],
-      "positive": [
-        "2",
-        0
-      ],
-      "negative": [
-        "3",
-        0
-      ],
-      "bbox_detector": [
-        "7",
-        0
-      ],
-      "guide_size": 768,
-      "guide_size_for": "bbox",
-      "max_size": 1024,
-      "seed": 42,
-      "steps": 20,
-      "cfg": 4.5,
-      "sampler_name": "dpmpp_2m",
-      "scheduler": "karras",
-      "denoise": 0.35,
-      "feather": 15,
-      "noise_mask": true,
-      "force_inpaint": true,
-      "bbox_threshold": 0.5,
-      "bbox_dilation": 20,
-      "bbox_crop_factor": 3.0,
-      "sam_detection_hint": "center-1",
-      "sam_dilation": 0,
-      "sam_threshold": 0.93,
-      "sam_bbox_expansion": 0,
-      "sam_mask_hint_threshold": 0.7,
-      "sam_mask_hint_use_negative": "False",
-      "drop_size": 32,
-      "wildcard": "close-up photo of a human face, natural skin texture, detailed eyes, sharp focus, realistic",
-      "cycle": 1
     },
-    "_meta": {
+    {
+      "id": 19,
+      "type": "FaceDetailer",
+      "pos": [
+        4720,
+        40
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 30
+        },
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 31
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 32
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 33
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 34
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 35
+        },
+        {
+          "name": "bbox_detector",
+          "type": "BBOX_DETECTOR",
+          "link": 36
+        },
+        {
+          "name": "sam_model_opt",
+          "type": "SAM_MODEL",
+          "link": null
+        },
+        {
+          "name": "segm_detector_opt",
+          "type": "SEGM_DETECTOR",
+          "link": null
+        },
+        {
+          "name": "detailer_hook",
+          "type": "DETAILER_HOOK",
+          "link": null
+        },
+        {
+          "name": "scheduler_func_opt",
+          "type": "SCHEDULER_FUNC",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            37
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "cropped_refined",
+          "type": "IMAGE",
+          "links": null,
+          "slot_index": 1
+        },
+        {
+          "name": "cropped_enhanced_alpha",
+          "type": "IMAGE",
+          "links": null,
+          "slot_index": 2
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": null,
+          "slot_index": 3
+        },
+        {
+          "name": "detailer_pipe",
+          "type": "DETAILER_PIPE",
+          "links": null,
+          "slot_index": 4
+        },
+        {
+          "name": "cnet_images",
+          "type": "IMAGE",
+          "links": null,
+          "slot_index": 5
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FaceDetailer",
+        "muse_api_id": "30"
+      },
+      "widgets_values": [
+        768,
+        "bbox",
+        1024,
+        42,
+        20,
+        4.5,
+        "dpmpp_2m",
+        "karras",
+        0.35,
+        15,
+        true,
+        true,
+        0.5,
+        20,
+        3.0,
+        "center-1",
+        0,
+        0.93,
+        0,
+        0.7,
+        "False",
+        32,
+        "close-up photo of a human face, natural skin texture, detailed eyes, sharp focus, realistic",
+        1,
+        false,
+        20,
+        false,
+        false
+      ],
       "title": "Face pass 1"
-    }
-  },
-  "31": {
-    "class_type": "FaceDetailer",
-    "inputs": {
-      "image": [
-        "30",
-        0
-      ],
-      "model": [
-        "1",
-        0
-      ],
-      "clip": [
-        "1",
-        1
-      ],
-      "vae": [
-        "1",
-        2
-      ],
-      "positive": [
-        "2",
-        0
-      ],
-      "negative": [
-        "3",
-        0
-      ],
-      "bbox_detector": [
-        "7",
-        0
-      ],
-      "guide_size": 1024,
-      "guide_size_for": "bbox",
-      "max_size": 1024,
-      "seed": 42,
-      "steps": 20,
-      "cfg": 4.5,
-      "sampler_name": "dpmpp_2m",
-      "scheduler": "karras",
-      "denoise": 0.2,
-      "feather": 10,
-      "noise_mask": true,
-      "force_inpaint": true,
-      "bbox_threshold": 0.5,
-      "bbox_dilation": 20,
-      "bbox_crop_factor": 3.0,
-      "sam_detection_hint": "center-1",
-      "sam_dilation": 0,
-      "sam_threshold": 0.93,
-      "sam_bbox_expansion": 0,
-      "sam_mask_hint_threshold": 0.7,
-      "sam_mask_hint_use_negative": "False",
-      "drop_size": 32,
-      "wildcard": "close-up photo of a human face, natural skin texture, detailed eyes, sharp focus, realistic",
-      "cycle": 1
     },
-    "_meta": {
+    {
+      "id": 20,
+      "type": "FaceDetailer",
+      "pos": [
+        5080,
+        40
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 37
+        },
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 38
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 39
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 40
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 41
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 42
+        },
+        {
+          "name": "bbox_detector",
+          "type": "BBOX_DETECTOR",
+          "link": 43
+        },
+        {
+          "name": "sam_model_opt",
+          "type": "SAM_MODEL",
+          "link": null
+        },
+        {
+          "name": "segm_detector_opt",
+          "type": "SEGM_DETECTOR",
+          "link": null
+        },
+        {
+          "name": "detailer_hook",
+          "type": "DETAILER_HOOK",
+          "link": null
+        },
+        {
+          "name": "scheduler_func_opt",
+          "type": "SCHEDULER_FUNC",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            44
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "cropped_refined",
+          "type": "IMAGE",
+          "links": null,
+          "slot_index": 1
+        },
+        {
+          "name": "cropped_enhanced_alpha",
+          "type": "IMAGE",
+          "links": null,
+          "slot_index": 2
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": null,
+          "slot_index": 3
+        },
+        {
+          "name": "detailer_pipe",
+          "type": "DETAILER_PIPE",
+          "links": null,
+          "slot_index": 4
+        },
+        {
+          "name": "cnet_images",
+          "type": "IMAGE",
+          "links": null,
+          "slot_index": 5
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FaceDetailer",
+        "muse_api_id": "31"
+      },
+      "widgets_values": [
+        1024,
+        "bbox",
+        1024,
+        42,
+        20,
+        4.5,
+        "dpmpp_2m",
+        "karras",
+        0.2,
+        10,
+        true,
+        true,
+        0.5,
+        20,
+        3.0,
+        "center-1",
+        0,
+        0.93,
+        0,
+        0.7,
+        "False",
+        32,
+        "close-up photo of a human face, natural skin texture, detailed eyes, sharp focus, realistic",
+        1,
+        false,
+        20,
+        false,
+        false
+      ],
       "title": "Face pass 2"
-    }
-  },
-  "9": {
-    "class_type": "SaveImage",
-    "inputs": {
-      "images": [
-        "31",
-        0
-      ],
-      "filename_prefix": "juggernaut_xl_florence2_inpaint"
     },
-    "_meta": {
+    {
+      "id": 21,
+      "type": "SaveImage",
+      "pos": [
+        5440,
+        40
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 44
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null,
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveImage",
+        "muse_api_id": "9"
+      },
+      "widgets_values": [
+        "juggernaut_xl_florence2_inpaint"
+      ],
       "title": "Save"
     }
-  }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      1,
+      2,
+      0,
+      "CLIP"
+    ],
+    [
+      2,
+      1,
+      1,
+      3,
+      0,
+      "CLIP"
+    ],
+    [
+      3,
+      4,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      5,
+      0,
+      6,
+      1,
+      "FL2MODEL"
+    ],
+    [
+      5,
+      4,
+      0,
+      7,
+      0,
+      "IMAGE"
+    ],
+    [
+      6,
+      6,
+      1,
+      7,
+      1,
+      "MASK"
+    ],
+    [
+      7,
+      7,
+      1,
+      8,
+      0,
+      "IMAGE"
+    ],
+    [
+      8,
+      1,
+      2,
+      8,
+      1,
+      "VAE"
+    ],
+    [
+      9,
+      8,
+      0,
+      9,
+      0,
+      "LATENT"
+    ],
+    [
+      10,
+      7,
+      2,
+      9,
+      1,
+      "MASK"
+    ],
+    [
+      11,
+      1,
+      0,
+      10,
+      0,
+      "MODEL"
+    ],
+    [
+      12,
+      2,
+      0,
+      10,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      13,
+      3,
+      0,
+      10,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      14,
+      9,
+      0,
+      10,
+      3,
+      "LATENT"
+    ],
+    [
+      15,
+      10,
+      0,
+      11,
+      0,
+      "LATENT"
+    ],
+    [
+      16,
+      1,
+      2,
+      11,
+      1,
+      "VAE"
+    ],
+    [
+      17,
+      11,
+      0,
+      12,
+      0,
+      "IMAGE"
+    ],
+    [
+      18,
+      12,
+      0,
+      13,
+      0,
+      "IMAGE"
+    ],
+    [
+      19,
+      1,
+      2,
+      13,
+      1,
+      "VAE"
+    ],
+    [
+      20,
+      13,
+      0,
+      14,
+      0,
+      "LATENT"
+    ],
+    [
+      21,
+      7,
+      2,
+      14,
+      1,
+      "MASK"
+    ],
+    [
+      22,
+      1,
+      0,
+      15,
+      0,
+      "MODEL"
+    ],
+    [
+      23,
+      2,
+      0,
+      15,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      24,
+      3,
+      0,
+      15,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      25,
+      14,
+      0,
+      15,
+      3,
+      "LATENT"
+    ],
+    [
+      26,
+      15,
+      0,
+      16,
+      0,
+      "LATENT"
+    ],
+    [
+      27,
+      1,
+      2,
+      16,
+      1,
+      "VAE"
+    ],
+    [
+      28,
+      7,
+      0,
+      17,
+      0,
+      "STITCHER"
+    ],
+    [
+      29,
+      16,
+      0,
+      17,
+      1,
+      "IMAGE"
+    ],
+    [
+      30,
+      17,
+      0,
+      19,
+      0,
+      "IMAGE"
+    ],
+    [
+      31,
+      1,
+      0,
+      19,
+      1,
+      "MODEL"
+    ],
+    [
+      32,
+      1,
+      1,
+      19,
+      2,
+      "CLIP"
+    ],
+    [
+      33,
+      1,
+      2,
+      19,
+      3,
+      "VAE"
+    ],
+    [
+      34,
+      2,
+      0,
+      19,
+      4,
+      "CONDITIONING"
+    ],
+    [
+      35,
+      3,
+      0,
+      19,
+      5,
+      "CONDITIONING"
+    ],
+    [
+      36,
+      18,
+      0,
+      19,
+      6,
+      "BBOX_DETECTOR"
+    ],
+    [
+      37,
+      19,
+      0,
+      20,
+      0,
+      "IMAGE"
+    ],
+    [
+      38,
+      1,
+      0,
+      20,
+      1,
+      "MODEL"
+    ],
+    [
+      39,
+      1,
+      1,
+      20,
+      2,
+      "CLIP"
+    ],
+    [
+      40,
+      1,
+      2,
+      20,
+      3,
+      "VAE"
+    ],
+    [
+      41,
+      2,
+      0,
+      20,
+      4,
+      "CONDITIONING"
+    ],
+    [
+      42,
+      3,
+      0,
+      20,
+      5,
+      "CONDITIONING"
+    ],
+    [
+      43,
+      18,
+      0,
+      20,
+      6,
+      "BBOX_DETECTOR"
+    ],
+    [
+      44,
+      20,
+      0,
+      21,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.7,
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "muse_format": 1,
+    "muse_api": {
+      "1": {
+        "class_type": "CheckpointLoaderSimple",
+        "inputs": {
+          "ckpt_name": "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors"
+        },
+        "_meta": {
+          "title": "Juggernaut XL v9"
+        }
+      },
+      "2": {
+        "class_type": "CLIPTextEncode",
+        "inputs": {
+          "text": "a woman in a red summer dress, natural light, realistic photo",
+          "clip": [
+            "1",
+            1
+          ]
+        },
+        "_meta": {
+          "title": "Positive prompt (describe ONLY the masked area)"
+        }
+      },
+      "3": {
+        "class_type": "CLIPTextEncode",
+        "inputs": {
+          "text": "deformed, bad anatomy, bad proportions, extra limbs, extra people, duplicate, blurry, watermark, text, cartoon, illustration, cgi",
+          "clip": [
+            "1",
+            1
+          ]
+        },
+        "_meta": {
+          "title": "Negative prompt"
+        }
+      },
+      "10": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "input.png"
+        },
+        "_meta": {
+          "title": "Input image"
+        }
+      },
+      "12": {
+        "class_type": "DownloadAndLoadFlorence2Model",
+        "inputs": {
+          "model": "microsoft/Florence-2-large",
+          "precision": "fp16",
+          "attention": "sdpa"
+        },
+        "_meta": {
+          "title": "Florence-2 (mask model)"
+        }
+      },
+      "13": {
+        "class_type": "Florence2Run",
+        "inputs": {
+          "image": [
+            "10",
+            0
+          ],
+          "florence2_model": [
+            "12",
+            0
+          ],
+          "text_input": "the person",
+          "task": "referring_expression_segmentation",
+          "fill_mask": true
+        },
+        "_meta": {
+          "title": "Florence-2 mask from MASK_PROMPT"
+        }
+      },
+      "20": {
+        "class_type": "InpaintCropImproved",
+        "inputs": {
+          "image": [
+            "10",
+            0
+          ],
+          "mask": [
+            "13",
+            1
+          ],
+          "output_target_width": 1024,
+          "output_target_height": 1024,
+          "context_from_mask_extend_factor": 2.2,
+          "mask_expand_pixels": 24,
+          "mask_blend_pixels": 32,
+          "device_mode": "cpu (compatible)",
+          "downscale_algorithm": "bilinear",
+          "upscale_algorithm": "bicubic",
+          "preresize": false,
+          "preresize_mode": "ensure minimum resolution",
+          "preresize_min_width": 1024,
+          "preresize_min_height": 1024,
+          "preresize_max_width": 16384,
+          "preresize_max_height": 16384,
+          "extend_for_outpainting": false,
+          "extend_left_factor": 1.0,
+          "extend_right_factor": 1.0,
+          "extend_up_factor": 1.0,
+          "extend_down_factor": 1.0,
+          "mask_fill_holes": true,
+          "mask_hipass_filter": 0.1,
+          "output_resize_to_target_size": true,
+          "output_padding": "32",
+          "mask_invert": false
+        },
+        "_meta": {
+          "title": "Crop mask region (crop mode)"
+        }
+      },
+      "11": {
+        "class_type": "VAEEncodeTiled",
+        "inputs": {
+          "pixels": [
+            "20",
+            1
+          ],
+          "vae": [
+            "1",
+            2
+          ],
+          "tile_size": 1024,
+          "overlap": 64,
+          "temporal_size": 64,
+          "temporal_overlap": 8
+        },
+        "_meta": {
+          "title": "Encode crop"
+        }
+      },
+      "22": {
+        "class_type": "SetLatentNoiseMask",
+        "inputs": {
+          "samples": [
+            "11",
+            0
+          ],
+          "mask": [
+            "20",
+            2
+          ]
+        },
+        "_meta": {
+          "title": "Noise mask (pass 1)"
+        }
+      },
+      "5": {
+        "class_type": "KSampler",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "positive": [
+            "2",
+            0
+          ],
+          "negative": [
+            "3",
+            0
+          ],
+          "latent_image": [
+            "22",
+            0
+          ],
+          "seed": 42,
+          "steps": 32,
+          "cfg": 4.5,
+          "sampler_name": "dpmpp_2m_sde",
+          "scheduler": "karras",
+          "denoise": 0.65
+        },
+        "_meta": {
+          "title": "Pass 1 sampler (~1 MP)"
+        }
+      },
+      "6": {
+        "class_type": "VAEDecodeTiled",
+        "inputs": {
+          "samples": [
+            "5",
+            0
+          ],
+          "vae": [
+            "1",
+            2
+          ],
+          "tile_size": 1024,
+          "overlap": 64,
+          "temporal_size": 64,
+          "temporal_overlap": 8
+        },
+        "_meta": {
+          "title": "Decode pass 1"
+        }
+      },
+      "50": {
+        "class_type": "ImageScaleBy",
+        "inputs": {
+          "image": [
+            "6",
+            0
+          ],
+          "upscale_method": "lanczos",
+          "scale_by": 1.5
+        },
+        "_meta": {
+          "title": "Hires: upscale by hires factor"
+        }
+      },
+      "51": {
+        "class_type": "VAEEncodeTiled",
+        "inputs": {
+          "pixels": [
+            "50",
+            0
+          ],
+          "vae": [
+            "1",
+            2
+          ],
+          "tile_size": 1024,
+          "overlap": 64,
+          "temporal_size": 64,
+          "temporal_overlap": 8
+        },
+        "_meta": {
+          "title": "Encode hires"
+        }
+      },
+      "55": {
+        "class_type": "SetLatentNoiseMask",
+        "inputs": {
+          "samples": [
+            "51",
+            0
+          ],
+          "mask": [
+            "20",
+            2
+          ]
+        },
+        "_meta": {
+          "title": "Noise mask (hires)"
+        }
+      },
+      "52": {
+        "class_type": "KSampler",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "positive": [
+            "2",
+            0
+          ],
+          "negative": [
+            "3",
+            0
+          ],
+          "latent_image": [
+            "55",
+            0
+          ],
+          "seed": 42,
+          "steps": 15,
+          "cfg": 4.5,
+          "sampler_name": "dpmpp_2m",
+          "scheduler": "karras",
+          "denoise": 0.35
+        },
+        "_meta": {
+          "title": "Hires refine sampler (low denoise)"
+        }
+      },
+      "53": {
+        "class_type": "VAEDecodeTiled",
+        "inputs": {
+          "samples": [
+            "52",
+            0
+          ],
+          "vae": [
+            "1",
+            2
+          ],
+          "tile_size": 1024,
+          "overlap": 64,
+          "temporal_size": 64,
+          "temporal_overlap": 8
+        },
+        "_meta": {
+          "title": "Decode hires"
+        }
+      },
+      "21": {
+        "class_type": "InpaintStitchImproved",
+        "inputs": {
+          "stitcher": [
+            "20",
+            0
+          ],
+          "inpainted_image": [
+            "53",
+            0
+          ]
+        },
+        "_meta": {
+          "title": "Stitch back into full frame"
+        }
+      },
+      "7": {
+        "class_type": "UltralyticsDetectorProvider",
+        "inputs": {
+          "model_name": "bbox/face_yolov8m.pt"
+        },
+        "_meta": {
+          "title": "Face detector"
+        }
+      },
+      "30": {
+        "class_type": "FaceDetailer",
+        "inputs": {
+          "image": [
+            "21",
+            0
+          ],
+          "model": [
+            "1",
+            0
+          ],
+          "clip": [
+            "1",
+            1
+          ],
+          "vae": [
+            "1",
+            2
+          ],
+          "positive": [
+            "2",
+            0
+          ],
+          "negative": [
+            "3",
+            0
+          ],
+          "bbox_detector": [
+            "7",
+            0
+          ],
+          "guide_size": 768,
+          "guide_size_for": "bbox",
+          "max_size": 1024,
+          "seed": 42,
+          "steps": 20,
+          "cfg": 4.5,
+          "sampler_name": "dpmpp_2m",
+          "scheduler": "karras",
+          "denoise": 0.35,
+          "feather": 15,
+          "noise_mask": true,
+          "force_inpaint": true,
+          "bbox_threshold": 0.5,
+          "bbox_dilation": 20,
+          "bbox_crop_factor": 3.0,
+          "sam_detection_hint": "center-1",
+          "sam_dilation": 0,
+          "sam_threshold": 0.93,
+          "sam_bbox_expansion": 0,
+          "sam_mask_hint_threshold": 0.7,
+          "sam_mask_hint_use_negative": "False",
+          "drop_size": 32,
+          "wildcard": "close-up photo of a human face, natural skin texture, detailed eyes, sharp focus, realistic",
+          "cycle": 1
+        },
+        "_meta": {
+          "title": "Face pass 1"
+        }
+      },
+      "31": {
+        "class_type": "FaceDetailer",
+        "inputs": {
+          "image": [
+            "30",
+            0
+          ],
+          "model": [
+            "1",
+            0
+          ],
+          "clip": [
+            "1",
+            1
+          ],
+          "vae": [
+            "1",
+            2
+          ],
+          "positive": [
+            "2",
+            0
+          ],
+          "negative": [
+            "3",
+            0
+          ],
+          "bbox_detector": [
+            "7",
+            0
+          ],
+          "guide_size": 1024,
+          "guide_size_for": "bbox",
+          "max_size": 1024,
+          "seed": 42,
+          "steps": 20,
+          "cfg": 4.5,
+          "sampler_name": "dpmpp_2m",
+          "scheduler": "karras",
+          "denoise": 0.2,
+          "feather": 10,
+          "noise_mask": true,
+          "force_inpaint": true,
+          "bbox_threshold": 0.5,
+          "bbox_dilation": 20,
+          "bbox_crop_factor": 3.0,
+          "sam_detection_hint": "center-1",
+          "sam_dilation": 0,
+          "sam_threshold": 0.93,
+          "sam_bbox_expansion": 0,
+          "sam_mask_hint_threshold": 0.7,
+          "sam_mask_hint_use_negative": "False",
+          "drop_size": 32,
+          "wildcard": "close-up photo of a human face, natural skin texture, detailed eyes, sharp focus, realistic",
+          "cycle": 1
+        },
+        "_meta": {
+          "title": "Face pass 2"
+        }
+      },
+      "9": {
+        "class_type": "SaveImage",
+        "inputs": {
+          "images": [
+            "31",
+            0
+          ],
+          "filename_prefix": "juggernaut_xl_florence2_inpaint"
+        },
+        "_meta": {
+          "title": "Save"
+        }
+      }
+    }
+  },
+  "version": 0.4
 }

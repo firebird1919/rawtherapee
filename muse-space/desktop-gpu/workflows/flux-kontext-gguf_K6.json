@@ -1,224 +1,1051 @@
 {
-  "190": {
-    "class_type": "LoadImage",
-    "inputs": {
-      "image": "input.png"
-    },
-    "_meta": {
+  "last_node_id": 16,
+  "last_link_id": 18,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage",
+        "muse_api_id": "190"
+      },
+      "widgets_values": [
+        "input.png",
+        "image"
+      ],
       "title": "Input image"
-    }
-  },
-  "191": {
-    "class_type": "LoadImage",
-    "inputs": {
-      "image": "input.png"
     },
-    "_meta": {
+    {
+      "id": 2,
+      "type": "LoadImage",
+      "pos": [
+        40,
+        280
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage",
+        "muse_api_id": "191"
+      },
+      "widgets_values": [
+        "input.png",
+        "image"
+      ],
       "title": "Second image (optional, --photo2)"
-    }
-  },
-  "192:146": {
-    "class_type": "ImageStitch",
-    "inputs": {
-      "direction": "right",
-      "match_image_size": true,
-      "spacing_width": 0,
-      "spacing_color": "white",
-      "image1": [
-        "190",
-        0
-      ],
-      "image2": [
-        "191",
-        0
-      ]
     },
-    "_meta": {
+    {
+      "id": 3,
+      "type": "ImageStitch",
+      "pos": [
+        400,
+        40
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image1",
+          "type": "IMAGE",
+          "link": 1
+        },
+        {
+          "name": "image2",
+          "type": "IMAGE",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageStitch",
+        "muse_api_id": "192:146"
+      },
+      "widgets_values": [
+        "right",
+        true,
+        0,
+        "white"
+      ],
       "title": "Stitch images (only with --photo2)"
-    }
-  },
-  "192:42": {
-    "class_type": "FluxKontextImageScale",
-    "inputs": {
-      "image": [
-        "192:146",
-        0
-      ]
     },
-    "_meta": {
+    {
+      "id": 4,
+      "type": "FluxKontextImageScale",
+      "pos": [
+        760,
+        40
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FluxKontextImageScale",
+        "muse_api_id": "192:42"
+      },
+      "widgets_values": [],
       "title": "Scale to Kontext ~1 MP"
-    }
-  },
-  "192:39": {
-    "class_type": "VAELoader",
-    "inputs": {
-      "vae_name": "ae.safetensors"
     },
-    "_meta": {
+    {
+      "id": 5,
+      "type": "VAELoader",
+      "pos": [
+        40,
+        520
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            5,
+            17
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader",
+        "muse_api_id": "192:39"
+      },
+      "widgets_values": [
+        "ae.safetensors"
+      ],
       "title": "Flux VAE"
-    }
-  },
-  "192:124": {
-    "class_type": "VAEEncode",
-    "inputs": {
-      "pixels": [
-        "192:42",
-        0
-      ],
-      "vae": [
-        "192:39",
-        0
-      ]
     },
-    "_meta": {
+    {
+      "id": 6,
+      "type": "VAEEncode",
+      "pos": [
+        1120,
+        40
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 4
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            9,
+            15
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEEncode",
+        "muse_api_id": "192:124"
+      },
+      "widgets_values": [],
       "title": "Encode reference"
-    }
-  },
-  "192:194": {
-    "class_type": "UnetLoaderGGUF",
-    "inputs": {
-      "unet_name": "flux1-kontext-dev-Q6_K.gguf"
     },
-    "_meta": {
+    {
+      "id": 7,
+      "type": "UnetLoaderGGUF",
+      "pos": [
+        40,
+        760
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            6
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UnetLoaderGGUF",
+        "muse_api_id": "192:194"
+      },
+      "widgets_values": [
+        "flux1-kontext-dev-Q6_K.gguf"
+      ],
       "title": "Flux Kontext dev Q6_K"
-    }
-  },
-  "192:195": {
-    "class_type": "DualCLIPLoaderGGUF",
-    "inputs": {
-      "clip_name1": "clip_l.safetensors",
-      "clip_name2": "t5-v1_1-xxl-encoder-Q6_K.gguf",
-      "type": "flux"
     },
-    "_meta": {
+    {
+      "id": 8,
+      "type": "DualCLIPLoaderGGUF",
+      "pos": [
+        40,
+        1000
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            7
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DualCLIPLoaderGGUF",
+        "muse_api_id": "192:195"
+      },
+      "widgets_values": [
+        "clip_l.safetensors",
+        "t5-v1_1-xxl-encoder-Q6_K.gguf",
+        "flux"
+      ],
       "title": "CLIP-L + T5 (GGUF)"
-    }
-  },
-  "192:198": {
-    "class_type": "LoraLoaderModelOnly",
-    "inputs": {
-      "lora_name": "nsfw_flux_lora_v1.safetensors",
-      "strength_model": 0.0,
-      "model": [
-        "192:194",
-        0
-      ]
     },
-    "_meta": {
+    {
+      "id": 9,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        400,
+        280
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            12
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly",
+        "muse_api_id": "192:198"
+      },
+      "widgets_values": [
+        "nsfw_flux_lora_v1.safetensors",
+        0.0
+      ],
       "title": "Optional LoRA (0 = off; watcher removes it at 0)"
-    }
-  },
-  "192:6": {
-    "class_type": "CLIPTextEncode",
-    "inputs": {
-      "text": "Change the dress to red. Keep the face, pose, framing, lighting and the number of people exactly the same.",
-      "clip": [
-        "192:195",
-        0
-      ]
     },
-    "_meta": {
+    {
+      "id": 10,
+      "type": "CLIPTextEncode",
+      "pos": [
+        400,
+        520
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            8,
+            11
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode",
+        "muse_api_id": "192:6"
+      },
+      "widgets_values": [
+        "Change the dress to red. Keep the face, pose, framing, lighting and the number of people exactly the same."
+      ],
       "title": "Edit instruction (Kontext ignores negatives)"
-    }
-  },
-  "192:177": {
-    "class_type": "ReferenceLatent",
-    "inputs": {
-      "conditioning": [
-        "192:6",
-        0
-      ],
-      "latent": [
-        "192:124",
-        0
-      ]
     },
-    "_meta": {
+    {
+      "id": 11,
+      "type": "ReferenceLatent",
+      "pos": [
+        1480,
+        40
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 8
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            10
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ReferenceLatent",
+        "muse_api_id": "192:177"
+      },
+      "widgets_values": [],
       "title": "Reference latent"
-    }
-  },
-  "192:35": {
-    "class_type": "FluxGuidance",
-    "inputs": {
-      "guidance": 2.5,
-      "conditioning": [
-        "192:177",
-        0
-      ]
     },
-    "_meta": {
+    {
+      "id": 12,
+      "type": "FluxGuidance",
+      "pos": [
+        1840,
+        40
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            13
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FluxGuidance",
+        "muse_api_id": "192:35"
+      },
+      "widgets_values": [
+        2.5
+      ],
       "title": "Flux guidance"
-    }
-  },
-  "192:135": {
-    "class_type": "ConditioningZeroOut",
-    "inputs": {
-      "conditioning": [
-        "192:6",
-        0
-      ]
     },
-    "_meta": {
+    {
+      "id": 13,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        760,
+        280
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            14
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut",
+        "muse_api_id": "192:135"
+      },
+      "widgets_values": [],
       "title": "Empty negative (CFG 1)"
-    }
-  },
-  "192:31": {
-    "class_type": "KSampler",
-    "inputs": {
-      "seed": 42,
-      "steps": 28,
-      "cfg": 1.0,
-      "sampler_name": "euler",
-      "scheduler": "simple",
-      "denoise": 1.0,
-      "model": [
-        "192:198",
-        0
-      ],
-      "positive": [
-        "192:35",
-        0
-      ],
-      "negative": [
-        "192:135",
-        0
-      ],
-      "latent_image": [
-        "192:124",
-        0
-      ]
     },
-    "_meta": {
+    {
+      "id": 14,
+      "type": "KSampler",
+      "pos": [
+        2200,
+        40
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 12
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 13
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 14
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            16
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler",
+        "muse_api_id": "192:31"
+      },
+      "widgets_values": [
+        42,
+        "fixed",
+        28,
+        1.0,
+        "euler",
+        "simple",
+        1.0
+      ],
       "title": "Kontext sampler"
-    }
-  },
-  "192:8": {
-    "class_type": "VAEDecode",
-    "inputs": {
-      "samples": [
-        "192:31",
-        0
-      ],
-      "vae": [
-        "192:39",
-        0
-      ]
     },
-    "_meta": {
+    {
+      "id": 15,
+      "type": "VAEDecode",
+      "pos": [
+        2560,
+        40
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 16
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            18
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode",
+        "muse_api_id": "192:8"
+      },
+      "widgets_values": [],
       "title": "Decode"
-    }
-  },
-  "136": {
-    "class_type": "SaveImage",
-    "inputs": {
-      "images": [
-        "192:8",
-        0
-      ],
-      "filename_prefix": "flux_kontext"
     },
-    "_meta": {
+    {
+      "id": 16,
+      "type": "SaveImage",
+      "pos": [
+        2920,
+        40
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null,
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveImage",
+        "muse_api_id": "136"
+      },
+      "widgets_values": [
+        "flux_kontext"
+      ],
       "title": "Save"
     }
-  }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      1,
+      "IMAGE"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      4,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      5,
+      5,
+      0,
+      6,
+      1,
+      "VAE"
+    ],
+    [
+      6,
+      7,
+      0,
+      9,
+      0,
+      "MODEL"
+    ],
+    [
+      7,
+      8,
+      0,
+      10,
+      0,
+      "CLIP"
+    ],
+    [
+      8,
+      10,
+      0,
+      11,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      9,
+      6,
+      0,
+      11,
+      1,
+      "LATENT"
+    ],
+    [
+      10,
+      11,
+      0,
+      12,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      11,
+      10,
+      0,
+      13,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      12,
+      9,
+      0,
+      14,
+      0,
+      "MODEL"
+    ],
+    [
+      13,
+      12,
+      0,
+      14,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      14,
+      13,
+      0,
+      14,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      15,
+      6,
+      0,
+      14,
+      3,
+      "LATENT"
+    ],
+    [
+      16,
+      14,
+      0,
+      15,
+      0,
+      "LATENT"
+    ],
+    [
+      17,
+      5,
+      0,
+      15,
+      1,
+      "VAE"
+    ],
+    [
+      18,
+      15,
+      0,
+      16,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.7,
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "muse_format": 1,
+    "muse_api": {
+      "190": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "input.png"
+        },
+        "_meta": {
+          "title": "Input image"
+        }
+      },
+      "191": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "input.png"
+        },
+        "_meta": {
+          "title": "Second image (optional, --photo2)"
+        }
+      },
+      "192:146": {
+        "class_type": "ImageStitch",
+        "inputs": {
+          "direction": "right",
+          "match_image_size": true,
+          "spacing_width": 0,
+          "spacing_color": "white",
+          "image1": [
+            "190",
+            0
+          ],
+          "image2": [
+            "191",
+            0
+          ]
+        },
+        "_meta": {
+          "title": "Stitch images (only with --photo2)"
+        }
+      },
+      "192:42": {
+        "class_type": "FluxKontextImageScale",
+        "inputs": {
+          "image": [
+            "192:146",
+            0
+          ]
+        },
+        "_meta": {
+          "title": "Scale to Kontext ~1 MP"
+        }
+      },
+      "192:39": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "ae.safetensors"
+        },
+        "_meta": {
+          "title": "Flux VAE"
+        }
+      },
+      "192:124": {
+        "class_type": "VAEEncode",
+        "inputs": {
+          "pixels": [
+            "192:42",
+            0
+          ],
+          "vae": [
+            "192:39",
+            0
+          ]
+        },
+        "_meta": {
+          "title": "Encode reference"
+        }
+      },
+      "192:194": {
+        "class_type": "UnetLoaderGGUF",
+        "inputs": {
+          "unet_name": "flux1-kontext-dev-Q6_K.gguf"
+        },
+        "_meta": {
+          "title": "Flux Kontext dev Q6_K"
+        }
+      },
+      "192:195": {
+        "class_type": "DualCLIPLoaderGGUF",
+        "inputs": {
+          "clip_name1": "clip_l.safetensors",
+          "clip_name2": "t5-v1_1-xxl-encoder-Q6_K.gguf",
+          "type": "flux"
+        },
+        "_meta": {
+          "title": "CLIP-L + T5 (GGUF)"
+        }
+      },
+      "192:198": {
+        "class_type": "LoraLoaderModelOnly",
+        "inputs": {
+          "lora_name": "nsfw_flux_lora_v1.safetensors",
+          "strength_model": 0.0,
+          "model": [
+            "192:194",
+            0
+          ]
+        },
+        "_meta": {
+          "title": "Optional LoRA (0 = off; watcher removes it at 0)"
+        }
+      },
+      "192:6": {
+        "class_type": "CLIPTextEncode",
+        "inputs": {
+          "text": "Change the dress to red. Keep the face, pose, framing, lighting and the number of people exactly the same.",
+          "clip": [
+            "192:195",
+            0
+          ]
+        },
+        "_meta": {
+          "title": "Edit instruction (Kontext ignores negatives)"
+        }
+      },
+      "192:177": {
+        "class_type": "ReferenceLatent",
+        "inputs": {
+          "conditioning": [
+            "192:6",
+            0
+          ],
+          "latent": [
+            "192:124",
+            0
+          ]
+        },
+        "_meta": {
+          "title": "Reference latent"
+        }
+      },
+      "192:35": {
+        "class_type": "FluxGuidance",
+        "inputs": {
+          "guidance": 2.5,
+          "conditioning": [
+            "192:177",
+            0
+          ]
+        },
+        "_meta": {
+          "title": "Flux guidance"
+        }
+      },
+      "192:135": {
+        "class_type": "ConditioningZeroOut",
+        "inputs": {
+          "conditioning": [
+            "192:6",
+            0
+          ]
+        },
+        "_meta": {
+          "title": "Empty negative (CFG 1)"
+        }
+      },
+      "192:31": {
+        "class_type": "KSampler",
+        "inputs": {
+          "seed": 42,
+          "steps": 28,
+          "cfg": 1.0,
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "denoise": 1.0,
+          "model": [
+            "192:198",
+            0
+          ],
+          "positive": [
+            "192:35",
+            0
+          ],
+          "negative": [
+            "192:135",
+            0
+          ],
+          "latent_image": [
+            "192:124",
+            0
+          ]
+        },
+        "_meta": {
+          "title": "Kontext sampler"
+        }
+      },
+      "192:8": {
+        "class_type": "VAEDecode",
+        "inputs": {
+          "samples": [
+            "192:31",
+            0
+          ],
+          "vae": [
+            "192:39",
+            0
+          ]
+        },
+        "_meta": {
+          "title": "Decode"
+        }
+      },
+      "136": {
+        "class_type": "SaveImage",
+        "inputs": {
+          "images": [
+            "192:8",
+            0
+          ],
+          "filename_prefix": "flux_kontext"
+        },
+        "_meta": {
+          "title": "Save"
+        }
+      }
+    }
+  },
+  "version": 0.4
 }

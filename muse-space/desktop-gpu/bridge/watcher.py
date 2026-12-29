@@ -36,11 +36,13 @@ Job JSON (place in inbox/, with input/mask files beside it):
 Result: outbox/<output> + outbox/<id>.status.json
 Processed job files move to inbox/done/ (success) or inbox/failed/.
 """
-import argparse, datetime, json, mimetypes, os, shutil, struct, subprocess, sys, tempfile, time, zlib
+import argparse, sys, datetime, json, mimetypes, os, shutil, struct, subprocess, sys, tempfile, time, zlib
 import urllib.request, urllib.error, uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from workflow_format import load_template  # single-file UI+embedded API workflows
 WORKFLOWS = {
     "flux-kontext-q6": "flux-kontext-gguf_K6.json",
     "kontext-subject-scene": "kontext-subject-scene-facedetailer.json",
@@ -149,8 +151,9 @@ def patch_by_class(wf, values):
 
 import math
 # ---------------------------------------------------------------------------
-# Managed workflows: the six templates below are plain API-format JSON with
-# literal values (they open and run unchanged in ComfyUI). The watcher patches
+# Managed workflows: single-file canvas UI JSON with the API template
+# embedded at extra.muse_api (bridge/workflow_format.py). They open directly
+# in ComfyUI; the watcher loads the embedded API and patches
 # them by node id and applies the job switches. Node-id conventions:
 #   inpaint: 1 ckpt, 4 VAE (claude sd15), 2/3 pos/neg, 10 LoadImage,
 #            12/13 Florence, 20/21 crop/stitch, 11 main encoder, 22 noise mask,
@@ -586,7 +589,7 @@ def build_legacy(job, workflow, names):
 
 def run_comfy_job(base, job, inbox: Path, outbox: Path, timeout_s=1800):
     wf_file = WORKFLOWS[job["scenario"]]
-    template = json.loads((ROOT / "workflows" / wf_file).read_text())
+    template = load_template(ROOT / "workflows" / wf_file, base)
     crop = resolve_crop(job)
     cap = resolve_cap(job, crop)
     src = inbox / job["input"]
@@ -784,7 +787,7 @@ def selftest_graphs():
     size = (3000, 2000)
     count = 0
     for scen in sorted(FLORENCE_SCENARIOS):
-        tpl = json.loads((ROOT / "workflows" / WORKFLOWS[scen]).read_text())
+        tpl = load_template(ROOT / "workflows" / WORKFLOWS[scen])
         check_graph(tpl, scen)                                # opens/runs as-is
         fam = FAMILY[scen]
         for gpu, crop, full, strength, cn, passes, hires, drawn in itertools.product(
@@ -846,7 +849,7 @@ def selftest_graphs():
             assert all(n["inputs"]["tile_size"] == prof["tile"] for n in wf.values()
                        if n["class_type"] in ("VAEEncodeTiled", "VAEDecodeTiled")), ctx
     for scen in sorted(s for s, f in FAMILY.items() if f == "flux"):
-        tpl = json.loads((ROOT / "workflows" / WORKFLOWS[scen]).read_text())
+        tpl = load_template(ROOT / "workflows" / WORKFLOWS[scen])
         check_graph(tpl, scen)
         for gpu, two, lora, passes, hires in itertools.product(
                 GPU_PROFILES, (False, True), (0.0, 0.7), (0, 1, 2), (None, 1.0)):
@@ -866,7 +869,7 @@ def selftest_graphs():
                 assert ("30" in wf) == (passes > 0), ctx
                 assert ("72" in wf) == (hires is None), ctx
     # unchanged legacy scenario still substitutes placeholders
-    tpl = json.loads((ROOT / "workflows" / WORKFLOWS["kontext-subject-scene"]).read_text())
+    tpl = load_template(ROOT / "workflows" / WORKFLOWS["kontext-subject-scene"])
     wf, info = build_workflow({"id": "t", "scenario": "kontext-subject-scene", "prompt": "x",
                                "seed": 3}, tpl, names, size)
     assert not info["managed"] and "{{" not in json.dumps(wf)

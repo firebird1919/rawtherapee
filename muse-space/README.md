@@ -222,3 +222,38 @@ Verified with the owner on iPhone:
 - Next: local desktop GPU processing design — same RawTherapee build on
   Muse VM and Windows desktop, local diffusion/inpainting model on
   NVIDIA GPU instead of cloud tokens.
+
+## SD1.5 CPU fallback (Muse app, desktop GPU offline)
+
+When the SD1.5 workflow is selected in the Muse app and the desktop GPU
+heartbeat is offline, the job routes to the Muse VM CPU instead of being
+blocked. **Assumption for another user's Muse installing this app:** their
+Muse VM must already have a ComfyUI CPU environment with all associated
+SD1.5 models downloaded — this does not come with the Space install.
+
+### Required VM setup
+
+- ComfyUI (CPU) installed in the VM workspace, e.g.
+  `~/workspace/florence-inpaint-debug/comfyui-cpu/` (ComfyUI 0.50 proven),
+  with custom nodes: ComfyUI-Florence2 (kijai), ComfyUI-Inpaint-CropAndStitch,
+  Impact Pack + Subpack (FaceDetailer).
+- Models downloaded into that ComfyUI:
+  - `models/checkpoints/sd-v1-5-inpainting.ckpt` (runwayml, ~4.3 GB;
+    fp16 safetensors conversion ~2.1 GB also proven) —
+    https://huggingface.co/runwayml/stable-diffusion-inpainting/resolve/main/sd-v1-5-inpainting.ckpt
+  - Florence-2-base (auto-downloaded by DownloadAndLoadFlorence2Model;
+    Florence-2-large heavier, desktop preferred)
+  - `models/ultralytics/bbox/face_yolov8m.pt` (FaceDetailer detector)
+  - Optional claude variant: ft-MSE VAE, 4x-UltraSharp, SAM vit_b,
+    hand_yolov8s.
+- Use workspace `TMPDIR` for pip/downloads (VM `/tmp` is small tmpfs).
+
+### Limits
+
+- VM ~7.8 GiB RAM: SD1.5 two-stage route only (Florence mask first, then
+  sample without Florence resident). Juggernaut/Kontext do not fit and
+  still require the desktop GPU.
+- ~10–15 min per job CPU (~25–60 s/step); reduced steps/resolution.
+- ControlNet and multi-pass detail are skipped on CPU route; Image 2
+  insert is refused there. Retry seed+1 re-routes if desktop returns.
+- Quality is wiring/mask-grade, below desktop GPU output.

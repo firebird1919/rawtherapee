@@ -35,13 +35,22 @@ LocalGpu::LocalGpu()
     if (opt.localGpuOutbox.empty())
         opt.localGpuOutbox = Glib::build_filename(Glib::get_home_dir(), "rawtherapee-fork", "muse-space", "desktop-gpu", "outbox");
     auto* box = Gtk::manage(new Gtk::Box(Gtk::ORIENTATION_VERTICAL, 4));
-    for (auto s : {"flux-kontext-q6","juggernaut-inpaint","juggernaut-florence-inpaint","kontext-subject-scene","juggernaut-txt2img"})
+    for (auto s : {"flux-kontext-q6","sd15-florence-inpaint","juggernaut-florence-inpaint"})
         scenario.append(s);
     scenario.set_active(0);
     prompt.set_placeholder_text(M("TP_LOCALGPU_PROMPT"));
     seed.set_range(0, 999999); seed.set_value(42); seed.set_increments(1, 10);
     steps.set_range(1, 60); steps.set_value(20); steps.set_increments(1, 5);
     strength.set_range(0.0, 1.0); strength.set_value(0.85); strength.set_digits(2);
+    negative.set_placeholder_text("Negative prompt (inpaint)");
+    for (auto s : {"off","depth","canny","openpose"}) controlnet.append(s);
+    controlnet.set_active(0);
+    for (auto s : {"5060","5080"}) gpu.append(s);
+    gpu.set_active(0);
+    cropCheck.set_label("Crop mask + stitch");
+    fullMaskCheck.set_label("Full mask (bypass Florence)");
+    detailPasses.set_range(0, 2); detailPasses.set_value(1); detailPasses.set_increments(1, 1);
+    hires.set_range(1.0, 2.0); hires.set_value(1.5); hires.set_digits(2);
     inboxEntry.set_text(opt.localGpuInbox);
     outboxEntry.set_text(opt.localGpuOutbox);
     auto row = [&](const char* label, Gtk::Widget& w) {
@@ -50,13 +59,16 @@ LocalGpu::LocalGpu()
         h->pack_start(w, Gtk::PACK_EXPAND_WIDGET);
         box->pack_start(*h, Gtk::PACK_SHRINK);
     };
-    row("Scenario", scenario); row("Prompt", prompt);
+    row("Workflow", scenario); row("Prompt", prompt); row("Negative", negative);
     maskPrompt.set_placeholder_text("Mask: describe object (Florence2)");
     maskFile.set_placeholder_text("Mask file PNG (drawn mask)");
     row("Mask text", maskPrompt); row("Mask file", maskFile);
-    photo2File.set_placeholder_text("Second image path (optional)");
+    photo2File.set_placeholder_text("Image 2 path: insert object/person into image 1");
     row("Image 2", photo2File);
+    row("Crop", cropCheck); row("Full mask", fullMaskCheck);
+    row("ControlNet", controlnet); row("Detail passes", detailPasses);
     row("Seed", seed); row("Steps", steps); row("Strength", strength);
+    row("Hires", hires); row("GPU", gpu);
     row("Inbox", inboxEntry); row("Outbox", outboxEntry);
     auto* btns = Gtk::manage(new Gtk::Box(Gtk::ORIENTATION_HORIZONTAL, 4));
     btns->pack_start(sendBtn, Gtk::PACK_EXPAND_WIDGET);
@@ -67,6 +79,16 @@ LocalGpu::LocalGpu()
     box->pack_start(status, Gtk::PACK_SHRINK);
     add(*box);
     openBtn.set_sensitive(false); retryBtn.set_sensitive(false);
+    scenario.signal_changed().connect([this]() {
+        auto sc = scenario.get_active_text();
+        bool florence = sc != "flux-kontext-q6";
+        cropCheck.set_active(sc == "juggernaut-florence-inpaint");
+        cropCheck.set_sensitive(florence); fullMaskCheck.set_sensitive(florence);
+        controlnet.set_sensitive(florence); maskPrompt.set_sensitive(florence);
+        if (!florence) { fullMaskCheck.set_active(false); controlnet.set_active(0); }
+    });
+    cropCheck.set_sensitive(false); fullMaskCheck.set_sensitive(false);
+    controlnet.set_sensitive(false); maskPrompt.set_sensitive(false);
     sendBtn.signal_clicked().connect(sigc::mem_fun(*this, &LocalGpu::onSend));
     retryBtn.signal_clicked().connect(sigc::mem_fun(*this, &LocalGpu::onRetry));
     openBtn.signal_clicked().connect([this]() {
@@ -108,10 +130,30 @@ void LocalGpu::onSend() {
     setStatus(M("TP_LOCALGPU_RENDERING"));
     if (!renderDerivative(inPath)) { setStatus(M("TP_LOCALGPU_RENDERFAIL")); return; }
     std::ostringstream js;
-    js << "{\"id\":\"" << jobId << "\",\"scenario\":\"" << scenario.get_active_text()
+    auto sc = scenario.get_active_text();
+    bool florence = sc != "flux-kontext-q6";
+    js << "{\"id\":\"" << jobId << "\",\"scenario\":\"" << sc
        << "\",\"input\":\"" << input << "\",\"prompt\":\"" << jsonEscape(prompt.get_text())
        << "\",\"seed\":" << int(seed.get_value()) << ",\"steps\":" << int(steps.get_value())
-       << ",\"input2\":\"" << jsonEscape(photo2File.get_text()) << "\",\"mask_prompt\":\"" << jsonEscape(maskPrompt.get_text()) << "\",\"mask\":\"" << jsonEscape(maskFile.get_text()) << "\",\"strength\":" << strength.get_value() << ",\"output\":\"" << output << "\"}";
+       << ",\"strength\":" << strength.get_value()
+       << ",\"hires\":" << hires.get_value()
+       << ",\"detail_passes\":" << int(detailPasses.get_value())
+       << ",\"gpu\":\"" << gpu.get_active_text() << "\"";
+    if (!photo2File.get_text().empty())
+        js << ",\"input2\":\"" << jsonEscape(photo2File.get_text()) << "\"";
+    if (!negative.get_text().empty())
+        js << ",\"negative_prompt\":\"" << jsonEscape(negative.get_text()) << "\"";
+    if (florence) {
+        js << ",\"crop\":" << (cropCheck.get_active() ? "true" : "false");
+        if (fullMaskCheck.get_active()) js << ",\"full_mask\":true";
+        if (!maskPrompt.get_text().empty())
+            js << ",\"mask_prompt\":\"" << jsonEscape(maskPrompt.get_text()) << "\"";
+        if (!maskFile.get_text().empty())
+            js << ",\"mask\":\"" << jsonEscape(maskFile.get_text()) << "\"";
+        if (controlnet.get_active_text() != "off")
+            js << ",\"controlnet\":\"" << controlnet.get_active_text() << "\"";
+    }
+    js << ",\"output\":\"" << output << "\"}";
     Glib::ustring tmp = Glib::build_filename(opt.localGpuInbox, jobId + ".json.tmp");
     Glib::ustring dst = Glib::build_filename(opt.localGpuInbox, jobId + ".json");
     try {

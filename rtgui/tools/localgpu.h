@@ -10,9 +10,11 @@ public:
 private:
     Gtk::ComboBoxText scenario;
     Gtk::Entry prompt;
-    Gtk::Entry maskPrompt, maskFile, photo2File;
-    Gtk::SpinButton seed, steps;
-    Gtk::Scale strength;
+    Gtk::Entry maskPrompt, maskFile, photo2File, negative;
+    Gtk::ComboBoxText controlnet, gpu;
+    Gtk::CheckButton cropCheck, fullMaskCheck;
+    Gtk::SpinButton seed, steps, detailPasses;
+    Gtk::Scale strength, hires;
     Gtk::Entry inboxEntry, outboxEntry;
     Gtk::Button sendBtn, openBtn, retryBtn;
     Gtk::Label status;

@@ -35,21 +35,21 @@ LocalGpu::LocalGpu()
     if (opt.localGpuOutbox.empty() || opt.localGpuOutbox.find("Documents_QNAS") == Glib::ustring::npos)
         opt.localGpuOutbox = Glib::build_filename(Glib::get_home_dir(), "Documents_QNAS", "AI", "rawtherapee-fork", "muse-space", "desktop-gpu", "outbox");
     auto* box = Gtk::manage(new Gtk::Box(Gtk::ORIENTATION_VERTICAL, 4));
-    for (auto s : {"flux-kontext-q6","sd15-florence-inpaint","juggernaut-florence-inpaint"})
+    for (auto s : {"juggernaut-florence-inpaint","flux-kontext-q6","sd15-florence-inpaint"})
         scenario.append(s);
     scenario.set_active(0);
     prompt.set_placeholder_text(M("TP_LOCALGPU_PROMPT"));
     seed.set_range(0, 999999); seed.set_value(42); seed.set_increments(1, 10);
     steps.set_range(1, 60); steps.set_value(20); steps.set_increments(1, 5);
     strength.set_range(0.0, 1.0); strength.set_value(0.85); strength.set_digits(2);
-    negative.set_placeholder_text("Negative prompt (inpaint)");
+    negative.set_text("3d render, cartoon, anime, painting, airbrushed, plastic skin, heavy makeup, deformed, bad anatomy, extra fingers, cross-eyed, blurry, watermark, text");
     for (auto s : {"off","depth","canny","openpose"}) controlnet.append(s);
-    controlnet.set_active(0);
+    controlnet.set_active(3); // openpose default
     for (auto s : {"5060","5080"}) gpu.append(s);
     gpu.set_active(0);
-    cropCheck.set_label("Crop mask + stitch");
+    cropCheck.set_label("Crop mask + stitch"); cropCheck.set_active(true);
     fullMaskCheck.set_label("Full mask (bypass Florence)");
-    detailPasses.set_range(0, 2); detailPasses.set_value(1); detailPasses.set_increments(1, 1);
+    detailPasses.set_range(0, 2); detailPasses.set_value(2); detailPasses.set_increments(1, 1);
     hires.set_range(1.0, 2.0); hires.set_value(1.5); hires.set_digits(2);
     inboxEntry.set_text(opt.localGpuInbox);
     outboxEntry.set_text(opt.localGpuOutbox);
@@ -63,7 +63,26 @@ LocalGpu::LocalGpu()
     maskPrompt.set_placeholder_text("Mask: describe object (Florence2)");
     maskFile.set_placeholder_text("Mask file PNG (drawn mask)");
     row("Mask text", maskPrompt); row("Mask file", maskFile);
-    photo2File.set_placeholder_text("Image 2 path: insert object/person into image 1");
+    photo2File.set_placeholder_text("Image 2: drag image here or type path");
+    {
+        std::vector<Gtk::TargetEntry> targets;
+        targets.push_back(Gtk::TargetEntry("text/uri-list"));
+        photo2File.drag_dest_set(targets, Gtk::DEST_DEFAULT_ALL, Gdk::ACTION_COPY);
+        photo2File.signal_drag_data_received().connect(
+            [this](const Glib::RefPtr<Gdk::DragContext>& context, int, int,
+                   const Gtk::SelectionData& data, guint, guint time) {
+                bool ok = false;
+                auto uris = data.get_uris();
+                if (!uris.empty()) {
+                    try {
+                        photo2File.set_text(Glib::filename_from_uri(uris[0]));
+                        setStatus("Image 2: " + photo2File.get_text());
+                        ok = true;
+                    } catch (...) { setStatus("Image 2: could not read dropped file path."); }
+                }
+                context->drag_finish(ok, false, time);
+            });
+    }
     row("Image 2", photo2File);
     row("Crop", cropCheck); row("Full mask", fullMaskCheck);
     row("ControlNet", controlnet); row("Detail passes", detailPasses);
@@ -85,10 +104,11 @@ LocalGpu::LocalGpu()
         cropCheck.set_active(sc == "juggernaut-florence-inpaint");
         cropCheck.set_sensitive(florence); fullMaskCheck.set_sensitive(florence);
         controlnet.set_sensitive(florence); maskPrompt.set_sensitive(florence);
-        if (!florence) { fullMaskCheck.set_active(false); controlnet.set_active(0); }
+        if (!florence) { fullMaskCheck.set_active(false); }
+        else if (controlnet.get_active_text() == "off") { controlnet.set_active(3); }
     });
-    cropCheck.set_sensitive(false); fullMaskCheck.set_sensitive(false);
-    controlnet.set_sensitive(false); maskPrompt.set_sensitive(false);
+    cropCheck.set_sensitive(true); fullMaskCheck.set_sensitive(true);
+    controlnet.set_sensitive(true); maskPrompt.set_sensitive(true);
     sendBtn.signal_clicked().connect(sigc::mem_fun(*this, &LocalGpu::onSend));
     retryBtn.signal_clicked().connect(sigc::mem_fun(*this, &LocalGpu::onRetry));
     openBtn.signal_clicked().connect([this]() {

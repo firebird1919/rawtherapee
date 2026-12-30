@@ -546,6 +546,7 @@ ToolPanelCoordinator::ToolPanelCoordinator (bool batch) : ipc (nullptr), favorit
     if (options.favorites.size()) {
         toolPanelNotebook->append_page(*favoritePanelSW, *toiF);
     }
+    toolPanelNotebook->append_page (*advancedPanelSW,   *toiW);
     toolPanelNotebook->append_page (*exposurePanelSW,  *toiE);
 /*
     if (!batch) {
@@ -554,7 +555,6 @@ ToolPanelCoordinator::ToolPanelCoordinator (bool batch) : ipc (nullptr), favorit
 */    
     toolPanelNotebook->append_page (*detailsPanelSW,   *toiD);
     toolPanelNotebook->append_page (*colorPanelSW,     *toiC);
-    toolPanelNotebook->append_page (*advancedPanelSW,   *toiW);
 
     // Locallab notebook is hidden in batch mode
     if (!batch) {

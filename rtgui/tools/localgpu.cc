@@ -30,10 +30,10 @@ LocalGpu::LocalGpu()
       openBtn(M("TP_LOCALGPU_OPEN")), retryBtn(M("TP_LOCALGPU_RETRY"))
 {
     auto& opt = App::get().options();
-    if (opt.localGpuInbox.empty())
-        opt.localGpuInbox = Glib::build_filename(Glib::get_home_dir(), "rawtherapee-fork", "muse-space", "desktop-gpu", "inbox");
-    if (opt.localGpuOutbox.empty())
-        opt.localGpuOutbox = Glib::build_filename(Glib::get_home_dir(), "rawtherapee-fork", "muse-space", "desktop-gpu", "outbox");
+    if (opt.localGpuInbox.empty() || opt.localGpuInbox.find("Documents_QNAS") == Glib::ustring::npos)
+        opt.localGpuInbox = Glib::build_filename(Glib::get_home_dir(), "Documents_QNAS", "AI", "rawtherapee-fork", "muse-space", "desktop-gpu", "inbox");
+    if (opt.localGpuOutbox.empty() || opt.localGpuOutbox.find("Documents_QNAS") == Glib::ustring::npos)
+        opt.localGpuOutbox = Glib::build_filename(Glib::get_home_dir(), "Documents_QNAS", "AI", "rawtherapee-fork", "muse-space", "desktop-gpu", "outbox");
     auto* box = Gtk::manage(new Gtk::Box(Gtk::ORIENTATION_VERTICAL, 4));
     for (auto s : {"flux-kontext-q6","sd15-florence-inpaint","juggernaut-florence-inpaint"})
         scenario.append(s);
